@@ -1,0 +1,11 @@
+{
+  "name": "gpu-queue-rewind",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rewind a shared GPU queue and change one policy decision. A simplified model of Kueue cohort borrowing and reclaim.",
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "python3 -m http.server 8080"
+  }
+}

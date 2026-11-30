@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPU queue, rewind</title>
+  <meta name="description" content="Rewind a shared GPU queue and change one policy decision. A simplified model of Kueue cohort borrowing and reclaim.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <p class="brand">GPU queue, rewind</p>
+    <nav id="scenarios" class="scenarios" aria-label="Scenarios"></nav>
+    <h1 id="question"></h1>
+    <p id="lede" class="lede"></p>
+  </header>
+
+  <main>
+    <section class="rules" aria-label="Rules">
+      <fieldset>
+        <legend>When the owner asks for its quota</legend>
+        <label class="pick"><input type="radio" name="reclaim" value="on" checked><span>Take it back now</span></label>
+        <label class="pick"><input type="radio" name="reclaim" value="off"><span>Wait for the borrower</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>A team may borrow up to</legend>
+        <label class="pick"><input type="radio" name="borrow" value="0"><span>0 GPUs</span></label>
+        <label class="pick"><input type="radio" name="borrow" value="4" checked><span>4 GPUs</span></label>
+        <label class="pick"><input type="radio" name="borrow" value="8"><span>8 GPUs</span></label>
+      </fieldset>
+      <label class="rate">Your rate, EUR per GPU-hour
+        <input id="rate" type="number" min="0" max="1000" step="0.1" value="2.5" inputmode="decimal">
+      </label>
+    </section>
+
+    <section class="stage">
+      <div class="board">
+        <div class="transport">
+          <button id="play" type="button">Play</button>
+          <button id="back" type="button" aria-label="One hour back">−1 h</button>
+          <button id="fwd" type="button" aria-label="One hour forward">+1 h</button>
+          <input id="scrub" type="range" min="0" max="35" step="1" value="0" aria-label="Hour">
+          <output id="clock" for="scrub"></output>
+        </div>
+        <div id="gantt" class="gantt" role="img" aria-label="Which ticket holds which GPU, hour by hour"></div>
+        <ul id="legend" class="legend"></ul>
+      </div>
+      <aside class="now" aria-live="polite">
+        <h2 id="now-title"></h2>
+        <div id="usage" class="usage"></div>
+        <h3>This hour</h3>
+        <ul id="events" class="events"></ul>
+        <h3>Waiting</h3>
+        <ul id="pending" class="pending"></ul>
+      </aside>
+    </section>
+
+    <section class="outcomes" aria-label="How the day ends under each rule">
+      <h2>How the day ends</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <section class="add">
+      <h2>Add your own ticket</h2>
+      <form id="ticket">
+        <label>Team <select id="t-team"></select></label>
+        <label>GPUs <input id="t-gpus" type="number" min="1" max="16" value="4" required></label>
+        <label>Hours <input id="t-hours" type="number" min="1" max="36" value="6" required></label>
+        <label>Arrives at hour <input id="t-arrival" type="number" min="0" max="35" value="12" required></label>
+        <button type="submit">Add ticket</button>
+        <button id="reset" type="button" class="quiet">Reset scenario</button>
+      </form>
+      <p id="form-error" class="error" role="alert"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>This is a simplified model of Kueue cohort borrowing and reclaim, not Kueue itself: one tick is one hour, an evicted job restarts from zero, and requests inside a team's own quota are served first. Halvard Motors, its teams and its tickets are fictional. The rate is an example; use your own.</p>
+  </footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
