@@ -1,0 +1,233 @@
+{
+ "apiVersion": "v1",
+ "items": [
+  {
+   "apiVersion": "kueue.x-k8s.io/v1beta2",
+   "kind": "LocalQueue",
+   "metadata": {
+    "annotations": {
+     "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"kueue.x-k8s.io/v1beta2\",\"kind\":\"LocalQueue\",\"metadata\":{\"annotations\":{},\"name\":\"robotics\",\"namespace\":\"gpu-desk\"},\"spec\":{\"clusterQueue\":\"robotics\"}}\n"
+    },
+    "creationTimestamp": "2026-11-30T12:49:10Z",
+    "generation": 1,
+    "name": "robotics",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1355",
+    "uid": "c14a1c17-5d2b-480a-b4fd-17ce56aa0376"
+   },
+   "spec": {
+    "clusterQueue": "robotics",
+    "stopPolicy": "None"
+   },
+   "status": {
+    "admittedWorkloads": 0,
+    "conditions": [
+     {
+      "lastTransitionTime": "2026-11-30T12:49:10Z",
+      "message": "Can submit new workloads to localQueue",
+      "observedGeneration": 1,
+      "reason": "Ready",
+      "status": "True",
+      "type": "Active"
+     }
+    ],
+    "flavorsReservation": [
+     {
+      "name": "gpu",
+      "resources": [
+       {
+        "name": "nvidia.com/gpu",
+        "total": "0"
+       }
+      ]
+     }
+    ],
+    "flavorsUsage": [
+     {
+      "name": "gpu",
+      "resources": [
+       {
+        "name": "nvidia.com/gpu",
+        "total": "0"
+       }
+      ]
+     }
+    ],
+    "pendingWorkloads": 0,
+    "reservingWorkloads": 0
+   }
+  },
+  {
+   "apiVersion": "kueue.x-k8s.io/v1beta2",
+   "kind": "LocalQueue",
+   "metadata": {
+    "annotations": {
+     "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"kueue.x-k8s.io/v1beta2\",\"kind\":\"LocalQueue\",\"metadata\":{\"annotations\":{},\"name\":\"simulation\",\"namespace\":\"gpu-desk\"},\"spec\":{\"clusterQueue\":\"simulation\"}}\n"
+    },
+    "creationTimestamp": "2026-11-30T12:49:10Z",
+    "generation": 1,
+    "name": "simulation",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1494",
+    "uid": "c3eb9643-02f4-4b10-a412-d6c0a3963f47"
+   },
+   "spec": {
+    "clusterQueue": "simulation",
+    "stopPolicy": "None"
+   },
+   "status": {
+    "admittedWorkloads": 0,
+    "conditions": [
+     {
+      "lastTransitionTime": "2026-11-30T12:49:10Z",
+      "message": "Can submit new workloads to localQueue",
+      "observedGeneration": 1,
+      "reason": "Ready",
+      "status": "True",
+      "type": "Active"
+     }
+    ],
+    "flavorsReservation": [
+     {
+      "name": "gpu",
+      "resources": [
+       {
+        "name": "nvidia.com/gpu",
+        "total": "0"
+       }
+      ]
+     }
+    ],
+    "flavorsUsage": [
+     {
+      "name": "gpu",
+      "resources": [
+       {
+        "name": "nvidia.com/gpu",
+        "total": "0"
+       }
+      ]
+     }
+    ],
+    "pendingWorkloads": 0,
+    "reservingWorkloads": 0
+   }
+  },
+  {
+   "apiVersion": "kueue.x-k8s.io/v1beta2",
+   "kind": "LocalQueue",
+   "metadata": {
+    "annotations": {
+     "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"kueue.x-k8s.io/v1beta2\",\"kind\":\"LocalQueue\",\"metadata\":{\"annotations\":{},\"name\":\"speech\",\"namespace\":\"gpu-desk\"},\"spec\":{\"clusterQueue\":\"speech\"}}\n"
+    },
+    "creationTimestamp": "2026-11-30T12:49:10Z",
+    "generation": 1,
+    "name": "speech",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1499",
+    "uid": "f3798137-6b9a-4240-9c70-ae77d1f5c3fb"
+   },
+   "spec": {
+    "clusterQueue": "speech",
+    "stopPolicy": "None"
+   },
+   "status": {
+    "admittedWorkloads": 0,
+    "conditions": [
+     {
+      "lastTransitionTime": "2026-11-30T12:49:10Z",
+      "message": "Can submit new workloads to localQueue",
+      "observedGeneration": 1,
+      "reason": "Ready",
+      "status": "True",
+      "type": "Active"
+     }
+    ],
+    "flavorsReservation": [
+     {
+      "name": "gpu",
+      "resources": [
+       {
+        "name": "nvidia.com/gpu",
+        "total": "0"
+       }
+      ]
+     }
+    ],
+    "flavorsUsage": [
+     {
+      "name": "gpu",
+      "resources": [
+       {
+        "name": "nvidia.com/gpu",
+        "total": "0"
+       }
+      ]
+     }
+    ],
+    "pendingWorkloads": 0,
+    "reservingWorkloads": 0
+   }
+  },
+  {
+   "apiVersion": "kueue.x-k8s.io/v1beta2",
+   "kind": "LocalQueue",
+   "metadata": {
+    "annotations": {
+     "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"kueue.x-k8s.io/v1beta2\",\"kind\":\"LocalQueue\",\"metadata\":{\"annotations\":{},\"name\":\"vision\",\"namespace\":\"gpu-desk\"},\"spec\":{\"clusterQueue\":\"vision\"}}\n"
+    },
+    "creationTimestamp": "2026-11-30T12:49:10Z",
+    "generation": 1,
+    "name": "vision",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1545",
+    "uid": "b1135c07-3eb8-4596-a1c1-36e78c0feb63"
+   },
+   "spec": {
+    "clusterQueue": "vision",
+    "stopPolicy": "None"
+   },
+   "status": {
+    "admittedWorkloads": 0,
+    "conditions": [
+     {
+      "lastTransitionTime": "2026-11-30T12:49:10Z",
+      "message": "Can submit new workloads to localQueue",
+      "observedGeneration": 1,
+      "reason": "Ready",
+      "status": "True",
+      "type": "Active"
+     }
+    ],
+    "flavorsReservation": [
+     {
+      "name": "gpu",
+      "resources": [
+       {
+        "name": "nvidia.com/gpu",
+        "total": "0"
+       }
+      ]
+     }
+    ],
+    "flavorsUsage": [
+     {
+      "name": "gpu",
+      "resources": [
+       {
+        "name": "nvidia.com/gpu",
+        "total": "0"
+       }
+      ]
+     }
+    ],
+    "pendingWorkloads": 0,
+    "reservingWorkloads": 0
+   }
+  }
+ ],
+ "kind": "List",
+ "metadata": {
+  "resourceVersion": ""
+ }
+}

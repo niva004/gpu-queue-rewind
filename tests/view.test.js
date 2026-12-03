@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { simulate } from "../src/sim.js";
 import { CLUSTER, TEAMS, SCENARIOS } from "../src/scenario.js";
-import { bands, waits, gantt, sentence, usageBars, verdict, card, clock, esc, ticketProblem, MAX_EXTRA } from "../src/view.js";
+import { bands, waits, gantt, sentence, usageBars, verdict, card, clock, esc, ticketProblem, MAX_EXTRA, span, gpuHours, money, color } from "../src/view.js";
 
 const run = (id, policy) => {
   const s = SCENARIOS.find((x) => x.id === id);
@@ -58,7 +58,7 @@ test("gantt playhead stays inside the drawing for the first and the last hour", 
 
 test("sentences say what happened in plain words", () => {
   const events = run("reclaim").snapshots[9].events;
-  const text = events.map(sentence).join(" ").replace(/<[^>]+>/g, "");
+  const text = events.map((e) => sentence(e)).join(" ").replace(/<[^>]+>/g, "");
   assert.match(text, /R-1Robotics asks for 4 GPUs for 6 h\./);
   assert.match(text, /V-2is evicted so R-1 gets its quota: 48 GPU-hours of work lost\./);
   assert.match(text, /R-1starts on 4 GPUs \(own quota, reclaimed\)\./);
@@ -80,16 +80,18 @@ test("verdict names the three endings", () => {
 });
 
 test("card turns lost GPU-hours into money with the given rate", () => {
-  const html = card("Take it back now", run("reclaim"), true, true, 2.5);
+  const html = card("Take it back now", run("reclaim"), true, "on", 2.5);
+  assert.match(html, /data-key="on"/);
+  assert.match(html, /Tickets waited<\/dt><dd>8 h</);
   assert.match(html, /€120/);
   assert.match(html, /aria-pressed="true"/);
   assert.match(html, /V-2 8 h/);
-  assert.match(card("x", run("reclaim"), false, true, 0), /€0/);
-  assert.match(card("x", run("idle"), false, true, 2.5), /Tickets not finished<\/dt><dd>1</);
+  assert.match(card("x", run("reclaim"), false, "on", 0), /€0/);
+  assert.match(card("x", run("idle"), false, "on", 2.5), /Tickets not finished<\/dt><dd>1</);
 });
 
 test("card escapes its title", () => {
-  assert.doesNotMatch(card("<b>x</b>", run("reclaim"), false, true, 1), /<b>x<\/b>/);
+  assert.doesNotMatch(card("<b>x</b>", run("reclaim"), false, "on", 1), /<b>x<\/b>/);
 });
 
 test("ticket form: good input passes, each bad field gets its own message", () => {
@@ -112,4 +114,30 @@ test("a ticket that passes the form never breaks the model", () => {
     assert.ok(gantt(r, 20).length > 0);
     for (const snap of r.snapshots) assert.ok(snap.idle >= 0 && snap.idle <= CLUSTER.gpus);
   }
+});
+
+test("time and GPU-hours are printed in real units for any tick length", () => {
+  const ctx = (tickSeconds) => ({ tickSeconds });
+  assert.equal(span(6), "6 h");
+  assert.equal(span(5, ctx(30)), "2 min 30 s");
+  assert.equal(span(4, ctx(30)), "2 min");
+  assert.equal(span(1, ctx(5)), "5 s");
+  assert.equal(span(3, ctx(1800)), "1 h 30 min");
+  assert.equal(gpuHours(48), "48");
+  assert.equal(gpuHours(64, ctx(30)), "0.53");
+  assert.equal(gpuHours(1500, ctx(60)), "25");
+  assert.equal(gpuHours(1501, ctx(60)), "25.0");
+  assert.equal(money(120), "120");
+  assert.equal(money(1.333), "1.33");
+});
+
+test("a team the context does not know gets a neutral colour, never its own name", () => {
+  assert.equal(color("vision"), "#2a62c9");
+  assert.equal(color("red;background:url(x)"), "#5b6472");
+});
+
+test("an eviction without a known claimant shows the recorded reason", () => {
+  const text = sentence({ type: "evicted", workload: "a", team: "vision", gpus: 2, lostGpuHours: 4, reason: "PodsReadyTimeout" });
+  assert.match(text, /is evicted \(PodsReadyTimeout\): 4 GPU-hours/);
+  assert.match(sentence({ type: "arrived", workload: "a", team: "vision", gpus: 1 }), /asks for 1 GPU\./);
 });

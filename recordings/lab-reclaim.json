@@ -1,0 +1,170 @@
+{
+  "schema": "gpu-queue-rewind/recording/v1",
+  "name": "Lab day: kind, Kueue v0.20.9, 16 simulated GPUs",
+  "source": {
+    "kind": "capture",
+    "capturedAt": "2026-11-30T13:10:17.563Z",
+    "history": "events"
+  },
+  "resource": "nvidia.com/gpu",
+  "window": {
+    "start": "2026-11-30T12:55:41.000Z",
+    "end": "2026-11-30T13:09:20.000Z"
+  },
+  "tickSeconds": 30,
+  "cohort": "halvard",
+  "queues": [
+    {
+      "id": "robotics",
+      "name": "robotics",
+      "nominal": 4,
+      "borrowingLimit": 4,
+      "reclaim": "any"
+    },
+    {
+      "id": "simulation",
+      "name": "simulation",
+      "nominal": 4,
+      "borrowingLimit": 4,
+      "reclaim": "any"
+    },
+    {
+      "id": "speech",
+      "name": "speech",
+      "nominal": 4,
+      "borrowingLimit": 4,
+      "reclaim": "any"
+    },
+    {
+      "id": "vision",
+      "name": "vision",
+      "nominal": 4,
+      "borrowingLimit": 4,
+      "reclaim": "any"
+    }
+  ],
+  "workloads": [
+    {
+      "id": "gpu-desk/p-1",
+      "name": "p-1",
+      "queue": "speech",
+      "priority": 0,
+      "gpus": 4,
+      "transitions": [
+        {
+          "at": "2026-11-30T12:55:41Z",
+          "type": "created"
+        },
+        {
+          "at": "2026-11-30T12:55:41.832107Z",
+          "type": "admitted"
+        },
+        {
+          "at": "2026-11-30T13:07:45Z",
+          "type": "finished",
+          "reason": "Succeeded"
+        }
+      ]
+    },
+    {
+      "id": "gpu-desk/s-1",
+      "name": "s-1",
+      "queue": "simulation",
+      "priority": 0,
+      "gpus": 4,
+      "transitions": [
+        {
+          "at": "2026-11-30T12:55:41Z",
+          "type": "created"
+        },
+        {
+          "at": "2026-11-30T12:55:41.675500Z",
+          "type": "admitted"
+        },
+        {
+          "at": "2026-11-30T13:07:45Z",
+          "type": "finished",
+          "reason": "Succeeded"
+        }
+      ]
+    },
+    {
+      "id": "gpu-desk/v-1",
+      "name": "v-1",
+      "queue": "vision",
+      "priority": 0,
+      "gpus": 1,
+      "transitions": [
+        {
+          "at": "2026-11-30T12:55:41Z",
+          "type": "created"
+        },
+        {
+          "at": "2026-11-30T12:55:41.892171Z",
+          "type": "admitted"
+        },
+        {
+          "at": "2026-11-30T12:57:14Z",
+          "type": "finished",
+          "reason": "Succeeded"
+        }
+      ]
+    },
+    {
+      "id": "gpu-desk/v-2",
+      "name": "v-2",
+      "queue": "vision",
+      "priority": 0,
+      "gpus": 8,
+      "transitions": [
+        {
+          "at": "2026-11-30T12:56:12Z",
+          "type": "created"
+        },
+        {
+          "at": "2026-11-30T12:57:15.478401Z",
+          "type": "admitted"
+        },
+        {
+          "at": "2026-11-30T13:00:12.221068Z",
+          "type": "evicted",
+          "reason": "Preempted",
+          "by": "gpu-desk/r-1"
+        },
+        {
+          "at": "2026-11-30T13:03:17.568820Z",
+          "type": "admitted"
+        },
+        {
+          "at": "2026-11-30T13:09:20Z",
+          "type": "finished",
+          "reason": "Succeeded"
+        }
+      ]
+    },
+    {
+      "id": "gpu-desk/r-1",
+      "name": "r-1",
+      "queue": "robotics",
+      "priority": 0,
+      "gpus": 4,
+      "transitions": [
+        {
+          "at": "2026-11-30T13:00:12Z",
+          "type": "created"
+        },
+        {
+          "at": "2026-11-30T13:00:13.268448Z",
+          "type": "admitted"
+        },
+        {
+          "at": "2026-11-30T13:03:16Z",
+          "type": "finished",
+          "reason": "Succeeded"
+        }
+      ]
+    }
+  ],
+  "unsupported": [],
+  "notes": []
+}

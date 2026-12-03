@@ -1,0 +1,653 @@
+{
+ "apiVersion": "v1",
+ "items": [
+  {
+   "apiVersion": "kueue.x-k8s.io/v1beta2",
+   "kind": "Workload",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:09Z",
+    "generation": 1,
+    "labels": {
+     "kueue.x-k8s.io/job-uid": "e6b111b0-dc05-4da1-8962-753e71c5e7b8"
+    },
+    "name": "job-p-1-faf8a",
+    "namespace": "gpu-desk",
+    "ownerReferences": [
+     {
+      "apiVersion": "batch/v1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "Job",
+      "name": "p-1",
+      "uid": "e6b111b0-dc05-4da1-8962-753e71c5e7b8"
+     }
+    ],
+    "resourceVersion": "1497",
+    "uid": "8dac69b1-ad75-410d-a4b3-b2d9ff1408ed"
+   },
+   "spec": {
+    "active": true,
+    "podSets": [
+     {
+      "count": 1,
+      "name": "main",
+      "template": {
+       "metadata": {
+        "labels": {
+         "batch.kubernetes.io/job-name": "p-1"
+        }
+       },
+       "spec": {
+        "containers": [
+         {
+          "command": [
+           "sleep",
+           "120"
+          ],
+          "image": "busybox:1.36",
+          "imagePullPolicy": "IfNotPresent",
+          "name": "work",
+          "resources": {
+           "limits": {
+            "nvidia.com/gpu": "4"
+           }
+          },
+          "terminationMessagePath": "/dev/termination-log",
+          "terminationMessagePolicy": "File"
+         }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "terminationGracePeriodSeconds": 0
+       }
+      },
+      "topologyRequest": {
+       "podIndexLabel": "batch.kubernetes.io/job-completion-index"
+      }
+     }
+    ],
+    "priority": 0,
+    "queueName": "speech"
+   },
+   "status": {
+    "admission": {
+     "clusterQueue": "speech",
+     "podSetAssignments": [
+      {
+       "count": 1,
+       "flavors": {
+        "nvidia.com/gpu": "gpu"
+       },
+       "name": "main",
+       "resourceUsage": {
+        "nvidia.com/gpu": "4"
+       }
+      }
+     ]
+    },
+    "conditions": [
+     {
+      "lastTransitionTime": "2026-11-30T12:50:09Z",
+      "message": "Quota reserved in ClusterQueue speech",
+      "observedGeneration": 1,
+      "reason": "QuotaReserved",
+      "status": "True",
+      "type": "QuotaReserved"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:50:09Z",
+      "message": "The workload is admitted",
+      "observedGeneration": 1,
+      "reason": "Admitted",
+      "status": "True",
+      "type": "Admitted"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:52:17Z",
+      "message": "Reached expected number of succeeded pods",
+      "observedGeneration": 1,
+      "reason": "Succeeded",
+      "status": "True",
+      "type": "Finished"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:52:17Z",
+      "message": "All pods reached readiness and the workload is running",
+      "observedGeneration": 1,
+      "reason": "Recovered",
+      "status": "True",
+      "type": "PodsReady"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "kueue.x-k8s.io/v1beta2",
+   "kind": "Workload",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:54Z",
+    "generation": 1,
+    "labels": {
+     "kueue.x-k8s.io/job-uid": "f4b70255-62b0-43aa-91e3-4edc09ad2ad5"
+    },
+    "name": "job-r-1-2a557",
+    "namespace": "gpu-desk",
+    "ownerReferences": [
+     {
+      "apiVersion": "batch/v1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "Job",
+      "name": "r-1",
+      "uid": "f4b70255-62b0-43aa-91e3-4edc09ad2ad5"
+     }
+    ],
+    "resourceVersion": "1352",
+    "uid": "5d0d5acc-bb0c-45f7-9c3d-aa246dd8395d"
+   },
+   "spec": {
+    "active": true,
+    "podSets": [
+     {
+      "count": 1,
+      "name": "main",
+      "template": {
+       "metadata": {
+        "labels": {
+         "batch.kubernetes.io/job-name": "r-1"
+        }
+       },
+       "spec": {
+        "containers": [
+         {
+          "command": [
+           "sleep",
+           "30"
+          ],
+          "image": "busybox:1.36",
+          "imagePullPolicy": "IfNotPresent",
+          "name": "work",
+          "resources": {
+           "limits": {
+            "nvidia.com/gpu": "4"
+           }
+          },
+          "terminationMessagePath": "/dev/termination-log",
+          "terminationMessagePolicy": "File"
+         }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "terminationGracePeriodSeconds": 0
+       }
+      },
+      "topologyRequest": {
+       "podIndexLabel": "batch.kubernetes.io/job-completion-index"
+      }
+     }
+    ],
+    "priority": 0,
+    "queueName": "robotics"
+   },
+   "status": {
+    "admission": {
+     "clusterQueue": "robotics",
+     "podSetAssignments": [
+      {
+       "count": 1,
+       "flavors": {
+        "nvidia.com/gpu": "gpu"
+       },
+       "name": "main",
+       "resourceUsage": {
+        "nvidia.com/gpu": "4"
+       }
+      }
+     ]
+    },
+    "conditions": [
+     {
+      "lastTransitionTime": "2026-11-30T12:50:56Z",
+      "message": "Quota reserved in ClusterQueue robotics",
+      "observedGeneration": 1,
+      "reason": "QuotaReserved",
+      "status": "True",
+      "type": "QuotaReserved"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:50:56Z",
+      "message": "The workload is admitted",
+      "observedGeneration": 1,
+      "reason": "Admitted",
+      "status": "True",
+      "type": "Admitted"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:51:28Z",
+      "message": "Reached expected number of succeeded pods",
+      "observedGeneration": 1,
+      "reason": "Succeeded",
+      "status": "True",
+      "type": "Finished"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:51:28Z",
+      "message": "All pods reached readiness and the workload is running",
+      "observedGeneration": 1,
+      "reason": "Recovered",
+      "status": "True",
+      "type": "PodsReady"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "kueue.x-k8s.io/v1beta2",
+   "kind": "Workload",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:09Z",
+    "generation": 1,
+    "labels": {
+     "kueue.x-k8s.io/job-uid": "75de9e7d-2367-4bb3-bffa-79cd732ad57b"
+    },
+    "name": "job-s-1-085f2",
+    "namespace": "gpu-desk",
+    "ownerReferences": [
+     {
+      "apiVersion": "batch/v1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "Job",
+      "name": "s-1",
+      "uid": "75de9e7d-2367-4bb3-bffa-79cd732ad57b"
+     }
+    ],
+    "resourceVersion": "1481",
+    "uid": "dc9d1ade-3633-4ec3-bfe5-042d54db5209"
+   },
+   "spec": {
+    "active": true,
+    "podSets": [
+     {
+      "count": 1,
+      "name": "main",
+      "template": {
+       "metadata": {
+        "labels": {
+         "batch.kubernetes.io/job-name": "s-1"
+        }
+       },
+       "spec": {
+        "containers": [
+         {
+          "command": [
+           "sleep",
+           "120"
+          ],
+          "image": "busybox:1.36",
+          "imagePullPolicy": "IfNotPresent",
+          "name": "work",
+          "resources": {
+           "limits": {
+            "nvidia.com/gpu": "4"
+           }
+          },
+          "terminationMessagePath": "/dev/termination-log",
+          "terminationMessagePolicy": "File"
+         }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "terminationGracePeriodSeconds": 0
+       }
+      },
+      "topologyRequest": {
+       "podIndexLabel": "batch.kubernetes.io/job-completion-index"
+      }
+     }
+    ],
+    "priority": 0,
+    "queueName": "simulation"
+   },
+   "status": {
+    "admission": {
+     "clusterQueue": "simulation",
+     "podSetAssignments": [
+      {
+       "count": 1,
+       "flavors": {
+        "nvidia.com/gpu": "gpu"
+       },
+       "name": "main",
+       "resourceUsage": {
+        "nvidia.com/gpu": "4"
+       }
+      }
+     ]
+    },
+    "conditions": [
+     {
+      "lastTransitionTime": "2026-11-30T12:50:09Z",
+      "message": "Quota reserved in ClusterQueue simulation",
+      "observedGeneration": 1,
+      "reason": "QuotaReserved",
+      "status": "True",
+      "type": "QuotaReserved"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:50:09Z",
+      "message": "The workload is admitted",
+      "observedGeneration": 1,
+      "reason": "Admitted",
+      "status": "True",
+      "type": "Admitted"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:52:16Z",
+      "message": "Reached expected number of succeeded pods",
+      "observedGeneration": 1,
+      "reason": "Succeeded",
+      "status": "True",
+      "type": "Finished"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:52:16Z",
+      "message": "All pods reached readiness and the workload is running",
+      "observedGeneration": 1,
+      "reason": "Recovered",
+      "status": "True",
+      "type": "PodsReady"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "kueue.x-k8s.io/v1beta2",
+   "kind": "Workload",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:09Z",
+    "generation": 1,
+    "labels": {
+     "kueue.x-k8s.io/job-uid": "53349c73-40f1-4b29-967d-d05a8179a1e4"
+    },
+    "name": "job-v-1-d4750",
+    "namespace": "gpu-desk",
+    "ownerReferences": [
+     {
+      "apiVersion": "batch/v1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "Job",
+      "name": "v-1",
+      "uid": "53349c73-40f1-4b29-967d-d05a8179a1e4"
+     }
+    ],
+    "resourceVersion": "1149",
+    "uid": "01c0da0a-53bb-4271-9b93-25a42533bf88"
+   },
+   "spec": {
+    "active": true,
+    "podSets": [
+     {
+      "count": 1,
+      "name": "main",
+      "template": {
+       "metadata": {
+        "labels": {
+         "batch.kubernetes.io/job-name": "v-1"
+        }
+       },
+       "spec": {
+        "containers": [
+         {
+          "command": [
+           "sleep",
+           "15"
+          ],
+          "image": "busybox:1.36",
+          "imagePullPolicy": "IfNotPresent",
+          "name": "work",
+          "resources": {
+           "limits": {
+            "nvidia.com/gpu": "1"
+           }
+          },
+          "terminationMessagePath": "/dev/termination-log",
+          "terminationMessagePolicy": "File"
+         }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "terminationGracePeriodSeconds": 0
+       }
+      },
+      "topologyRequest": {
+       "podIndexLabel": "batch.kubernetes.io/job-completion-index"
+      }
+     }
+    ],
+    "priority": 0,
+    "queueName": "vision"
+   },
+   "status": {
+    "admission": {
+     "clusterQueue": "vision",
+     "podSetAssignments": [
+      {
+       "count": 1,
+       "flavors": {
+        "nvidia.com/gpu": "gpu"
+       },
+       "name": "main",
+       "resourceUsage": {
+        "nvidia.com/gpu": "1"
+       }
+      }
+     ]
+    },
+    "conditions": [
+     {
+      "lastTransitionTime": "2026-11-30T12:50:09Z",
+      "message": "Quota reserved in ClusterQueue vision",
+      "observedGeneration": 1,
+      "reason": "QuotaReserved",
+      "status": "True",
+      "type": "QuotaReserved"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:50:09Z",
+      "message": "The workload is admitted",
+      "observedGeneration": 1,
+      "reason": "Admitted",
+      "status": "True",
+      "type": "Admitted"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:50:33Z",
+      "message": "Reached expected number of succeeded pods",
+      "observedGeneration": 1,
+      "reason": "Succeeded",
+      "status": "True",
+      "type": "Finished"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:50:33Z",
+      "message": "All pods reached readiness and the workload is running",
+      "observedGeneration": 1,
+      "reason": "Recovered",
+      "status": "True",
+      "type": "PodsReady"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "kueue.x-k8s.io/v1beta2",
+   "kind": "Workload",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:14Z",
+    "generation": 1,
+    "labels": {
+     "kueue.x-k8s.io/job-uid": "207c8bc4-f5e2-4c3e-a80d-26edaafa3ed8"
+    },
+    "name": "job-v-2-bc7f1",
+    "namespace": "gpu-desk",
+    "ownerReferences": [
+     {
+      "apiVersion": "batch/v1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "Job",
+      "name": "v-2",
+      "uid": "207c8bc4-f5e2-4c3e-a80d-26edaafa3ed8"
+     }
+    ],
+    "resourceVersion": "1540",
+    "uid": "ec5c15b6-e052-4812-87c4-00933888b260"
+   },
+   "spec": {
+    "active": true,
+    "podSets": [
+     {
+      "count": 1,
+      "name": "main",
+      "template": {
+       "metadata": {
+        "labels": {
+         "batch.kubernetes.io/job-name": "v-2"
+        }
+       },
+       "spec": {
+        "containers": [
+         {
+          "command": [
+           "sleep",
+           "60"
+          ],
+          "image": "busybox:1.36",
+          "imagePullPolicy": "IfNotPresent",
+          "name": "work",
+          "resources": {
+           "limits": {
+            "nvidia.com/gpu": "8"
+           }
+          },
+          "terminationMessagePath": "/dev/termination-log",
+          "terminationMessagePolicy": "File"
+         }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "terminationGracePeriodSeconds": 0
+       }
+      },
+      "topologyRequest": {
+       "podIndexLabel": "batch.kubernetes.io/job-completion-index"
+      }
+     }
+    ],
+    "priority": 0,
+    "queueName": "vision"
+   },
+   "status": {
+    "accumulatedPastExecutionTimeSeconds": 21,
+    "admission": {
+     "clusterQueue": "vision",
+     "podSetAssignments": [
+      {
+       "count": 1,
+       "flavors": {
+        "nvidia.com/gpu": "gpu"
+       },
+       "name": "main",
+       "resourceUsage": {
+        "nvidia.com/gpu": "8"
+       }
+      }
+     ]
+    },
+    "conditions": [
+     {
+      "lastTransitionTime": "2026-11-30T12:51:29Z",
+      "message": "Quota reserved in ClusterQueue vision",
+      "observedGeneration": 1,
+      "reason": "QuotaReserved",
+      "status": "True",
+      "type": "QuotaReserved"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:51:29Z",
+      "message": "Previously: Preempted to accommodate a workload (UID: 5d0d5acc-bb0c-45f7-9c3d-aa246dd8395d, JobUID: f4b70255-62b0-43aa-91e3-4edc09ad2ad5) due to reclamation within the cohort; preemptor path: /halvard/robotics; preemptee path: /halvard/vision",
+      "observedGeneration": 1,
+      "reason": "QuotaReserved",
+      "status": "False",
+      "type": "Evicted"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:51:29Z",
+      "message": "The workload is admitted",
+      "observedGeneration": 1,
+      "reason": "Admitted",
+      "status": "True",
+      "type": "Admitted"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:51:29Z",
+      "message": "Previously: Preempted to accommodate a workload (UID: 5d0d5acc-bb0c-45f7-9c3d-aa246dd8395d, JobUID: f4b70255-62b0-43aa-91e3-4edc09ad2ad5) due to reclamation within the cohort; preemptor path: /halvard/robotics; preemptee path: /halvard/vision",
+      "observedGeneration": 1,
+      "reason": "QuotaReserved",
+      "status": "False",
+      "type": "Preempted"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:50:55Z",
+      "message": "Preempted to accommodate a workload (UID: 5d0d5acc-bb0c-45f7-9c3d-aa246dd8395d, JobUID: f4b70255-62b0-43aa-91e3-4edc09ad2ad5) due to reclamation within the cohort; preemptor path: /halvard/robotics; preemptee path: /halvard/vision",
+      "observedGeneration": 1,
+      "reason": "Preempted",
+      "status": "True",
+      "type": "Requeued"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:52:33Z",
+      "message": "Reached expected number of succeeded pods",
+      "observedGeneration": 1,
+      "reason": "Succeeded",
+      "status": "True",
+      "type": "Finished"
+     },
+     {
+      "lastTransitionTime": "2026-11-30T12:52:33Z",
+      "message": "All pods reached readiness and the workload is running",
+      "observedGeneration": 1,
+      "reason": "Recovered",
+      "status": "True",
+      "type": "PodsReady"
+     }
+    ],
+    "schedulingStats": {
+     "evictions": [
+      {
+       "count": 1,
+       "reason": "Preempted",
+       "underlyingCause": ""
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kind": "List",
+ "metadata": {
+  "resourceVersion": ""
+ }
+}

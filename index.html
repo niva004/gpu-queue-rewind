@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GPU queue, rewind</title>
-  <meta name="description" content="Rewind a shared GPU queue and change one policy decision. A simplified model of Kueue cohort borrowing and reclaim.">
+  <meta name="description" content="Rewind a shared GPU queue, replay a recording from a cluster that runs Kueue, and change one policy decision. A simplified model of Kueue cohort borrowing and reclaim.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
@@ -13,57 +13,55 @@
 <body>
   <header class="top">
     <p class="brand">GPU queue, rewind</p>
-    <nav id="scenarios" class="scenarios" aria-label="Scenarios"></nav>
+    <div class="sources">
+      <nav id="scenarios" class="scenarios" aria-label="Lessons and recordings"></nav>
+      <label class="open">Open a recording<input id="file" type="file" accept="application/json,.json"></label>
+    </div>
+    <p id="notice" class="error" role="alert"></p>
     <h1 id="question"></h1>
     <p id="lede" class="lede"></p>
   </header>
 
   <main>
-    <section class="rules" aria-label="Rules">
-      <fieldset>
-        <legend>When the owner asks for its quota</legend>
-        <label class="pick"><input type="radio" name="reclaim" value="on" checked><span>Take it back now</span></label>
-        <label class="pick"><input type="radio" name="reclaim" value="off"><span>Wait for the borrower</span></label>
-      </fieldset>
-      <fieldset>
-        <legend>A team may borrow up to</legend>
-        <label class="pick"><input type="radio" name="borrow" value="0"><span>0 GPUs</span></label>
-        <label class="pick"><input type="radio" name="borrow" value="4" checked><span>4 GPUs</span></label>
-        <label class="pick"><input type="radio" name="borrow" value="8"><span>8 GPUs</span></label>
-      </fieldset>
+    <section id="rules" class="rules" aria-label="Rules">
+      <fieldset id="rule-reclaim"></fieldset>
+      <fieldset id="rule-borrow"></fieldset>
       <label class="rate">Your rate, EUR per GPU-hour
         <input id="rate" type="number" min="0" max="1000" step="0.1" value="2.5" inputmode="decimal">
       </label>
     </section>
 
+    <section id="banner" class="banner" aria-label="How far to trust the model" hidden></section>
+
     <section class="stage">
       <div class="board">
         <div class="transport">
           <button id="play" type="button">Play</button>
-          <button id="back" type="button" aria-label="One hour back">−1 h</button>
-          <button id="fwd" type="button" aria-label="One hour forward">+1 h</button>
-          <input id="scrub" type="range" min="0" max="35" step="1" value="0" aria-label="Hour">
+          <button id="back" type="button" aria-label="One step back">−1 h</button>
+          <button id="fwd" type="button" aria-label="One step forward">+1 h</button>
+          <input id="scrub" type="range" min="0" max="35" step="1" value="0" aria-label="Position on the time line">
           <output id="clock" for="scrub"></output>
         </div>
-        <div id="gantt" class="gantt" role="img" aria-label="Which ticket holds which GPU, hour by hour"></div>
+        <p id="showing" class="showing"></p>
+        <div id="gantt" class="gantt" role="img" aria-label="Which ticket holds which GPU over time"></div>
         <ul id="legend" class="legend"></ul>
       </div>
       <aside class="now" aria-live="polite">
         <h2 id="now-title"></h2>
         <div id="usage" class="usage"></div>
-        <h3>This hour</h3>
+        <h3 id="step-title">This hour</h3>
         <ul id="events" class="events"></ul>
         <h3>Waiting</h3>
         <ul id="pending" class="pending"></ul>
       </aside>
     </section>
 
-    <section class="outcomes" aria-label="How the day ends under each rule">
+    <section class="outcomes" aria-label="How the day ends">
       <h2>How the day ends</h2>
       <div id="cards" class="cards"></div>
     </section>
 
-    <section class="add">
+    <section id="add" class="add">
       <h2>Add your own ticket</h2>
       <form id="ticket">
         <label>Team <select id="t-team"></select></label>
@@ -78,7 +76,7 @@
   </main>
 
   <footer>
-    <p>This is a simplified model of Kueue cohort borrowing and reclaim, not Kueue itself: one tick is one hour, an evicted job restarts from zero, and requests inside a team's own quota are served first. Halvard Motors, its teams and its tickets are fictional. The rate is an example; use your own.</p>
+    <p id="footer"></p>
   </footer>
   <script type="module" src="src/app.js"></script>
 </body>

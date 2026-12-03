@@ -1,7 +1,6 @@
 :root {
   color-scheme: light;
   --bg: #eef1f4; --surface: #fafbfc; --ink: #17212b; --muted: #566473; --line: #cdd5dd;
-  --vision: #2a62c9; --simulation: #0b7f75; --speech: #7347b8; --robotics: #b0336b;
   --lost: #d92d20; --focus: #17212b;
 }
 * { box-sizing: border-box; }
@@ -15,7 +14,26 @@ body {
 .brand { margin: 0 0 10px; font-weight: 700; font-stretch: 112%; color: var(--muted); }
 h1 { margin: 0; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.08; font-weight: 800; font-stretch: 88%; max-width: 26ch; min-height: 3.3em; letter-spacing: -0.01em; }
 .lede { margin: 12px 0 0; max-width: 64ch; color: var(--muted); }
-.scenarios { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.sources { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 6px 20px; margin: 0 0 18px; }
+.scenarios { display: flex; flex-wrap: wrap; gap: 6px; }
+.open { display: inline-block; padding: 6px 14px; border: 1.5px solid var(--ink); border-radius: 8px; font-weight: 700; cursor: pointer; background: var(--surface); }
+.open input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.open:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+#notice:empty { display: none; }
+#notice { margin: 0 0 12px; min-height: 0; }
+.showing { margin: 0 0 6px; font-size: 14px; font-weight: 650; color: var(--muted); }
+.banner { margin-top: 18px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--ink); border-radius: 10px; }
+.banner:has(.warn) { border-left-color: var(--lost); }
+.fidelity { margin: 0; max-width: 90ch; }
+.limits { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; max-width: 90ch; }
+.banner details { margin-top: 8px; font-size: 14px; }
+.banner summary { cursor: pointer; font-weight: 650; color: var(--muted); }
+.scroll { overflow-x: auto; }
+.banner table { border-collapse: collapse; margin-top: 8px; min-width: 640px; }
+.banner th, .banner td { text-align: left; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.banner thead th { color: var(--muted); font-weight: 650; vertical-align: bottom; }
+.banner tbody th { font-weight: 700; }
+[hidden] { display: none !important; }
 .scenarios button { background: transparent; color: var(--muted); border: 0; border-bottom: 3px solid var(--line); border-radius: 0; padding: 6px 10px 8px 2px; margin-right: 12px; font-weight: 650; }
 .scenarios button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 h2 { font-size: 20px; font-weight: 750; margin: 0 0 12px; }
@@ -50,10 +68,10 @@ button.quiet, .transport button:not(#play) { background: transparent; color: var
 .now h2 { margin-bottom: 10px; }
 .usage { display: grid; gap: 7px; }
 .bar { display: grid; grid-template-columns: 84px 1fr 44px; gap: 8px; align-items: center; font-size: 14px; }
-.track { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; }
+.track { display: grid; gap: 2px; }
 .track b { height: 12px; border-radius: 2px; background: #dfe5ea; }
 .track b.q { outline: 1px solid var(--line); outline-offset: -1px; background: transparent; }
-.track b.q:nth-child(-n+4) { background: #dfe5ea; outline: 0; }
+.track b.out { background: transparent; }
 .events, .pending { list-style: none; padding: 0; margin: 0; font-size: 15px; display: grid; gap: 6px; }
 .events li.evicted { color: var(--lost); font-weight: 700; }
 .empty { color: var(--muted); }
@@ -67,7 +85,7 @@ button.quiet, .transport button:not(#play) { background: transparent; color: var
 .card .verdict { margin: 0 0 12px; color: var(--muted); }
 .card dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0; }
 .card dt { font-size: 13px; color: var(--muted); }
-.card dd { margin: 0; font-size: 28px; font-weight: 800; font-stretch: 88%; line-height: 1.1; }
+.card dd { margin: 0; font-size: 26px; font-weight: 800; font-stretch: 88%; line-height: 1.1; }
 .card small { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); }
 .card dd.bad { color: var(--lost); }
 

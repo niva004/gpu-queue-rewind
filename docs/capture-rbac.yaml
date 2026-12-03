@@ -1,0 +1,14 @@
+# Everything `rewind capture` reads, verb by verb. No write verbs, no secrets, no pods.
+# Bind it to the user or service account that runs the capture.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: rewind-capture
+rules:
+  - apiGroups: ["kueue.x-k8s.io"]
+    resources: ["clusterqueues", "localqueues", "workloads", "cohorts"]
+    verbs: ["get", "list"]
+  # Optional. Without it the capture still works, from Workload conditions only.
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["get", "list"]

@@ -1,0 +1,854 @@
+{
+ "apiVersion": "v1",
+ "items": [
+  {
+   "action": "NoMatchingFlavor",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:49:10.675029Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-p-1-45f71",
+    "namespace": "gpu-desk",
+    "resourceVersion": "809",
+    "uid": "c0f8cbeb-f66d-4a73-aca9-16e631feb00a"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: resource memory unavailable in ClusterQueue",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:49:10Z",
+    "name": "job-p-1-45f71.18ecd38c3c546cea",
+    "namespace": "gpu-desk",
+    "resourceVersion": "812",
+    "uid": "d57503aa-05a1-40be-8c0b-133061c61324"
+   },
+   "reason": "NoMatchingFlavor",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "NoMatchingFlavor",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:49:11.483464Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-p-1-45f71",
+    "namespace": "gpu-desk",
+    "resourceVersion": "813",
+    "uid": "c0f8cbeb-f66d-4a73-aca9-16e631feb00a"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: resource memory unavailable in ClusterQueue",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:49:11Z",
+    "name": "job-p-1-45f71.18ecd38c6c8423e8",
+    "namespace": "gpu-desk",
+    "resourceVersion": "829",
+    "uid": "e3aaf4ca-c7ba-496c-baa0-f36d62a85b8f"
+   },
+   "reason": "NoMatchingFlavor",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "QuotaReserved",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:09.643889Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-p-1-faf8a",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1021",
+    "uid": "8dac69b1-ad75-410d-a4b3-b2d9ff1408ed"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Quota reserved in ClusterQueue speech, wait time since queued was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:09Z",
+    "name": "job-p-1-faf8a.18ecd399f725c95c",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1022",
+    "uid": "86191f70-7307-4cd8-96d8-c7b58da96fd6"
+   },
+   "reason": "QuotaReserved",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Admitted",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:09.643909Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-p-1-faf8a",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1021",
+    "uid": "8dac69b1-ad75-410d-a4b3-b2d9ff1408ed"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by ClusterQueue speech, wait time since reservation was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:09Z",
+    "name": "job-p-1-faf8a.18ecd399f72614e1",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1023",
+    "uid": "0dab2ebb-9d63-4bd6-b491-29ba3aa86e88"
+   },
+   "reason": "Admitted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "NoMatchingFlavor",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:49:55.986957Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-r-1-1f45f",
+    "namespace": "gpu-desk",
+    "resourceVersion": "934",
+    "uid": "53cccc6d-11b6-4680-9bc2-90a37c605e11"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: resource memory unavailable in ClusterQueue",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:49:55Z",
+    "name": "job-r-1-1f45f.18ecd396c9218ad8",
+    "namespace": "gpu-desk",
+    "resourceVersion": "938",
+    "uid": "e7fa3ad1-c0d4-4791-bfbf-42bb20d10632"
+   },
+   "reason": "NoMatchingFlavor",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "PreemptedWorkload",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:54.968369Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-r-1-2a557",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1218",
+    "uid": "5d0d5acc-bb0c-45f7-9c3d-aa246dd8395d"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Preempted workload gpu-desk/job-v-2-bc7f1 (UID: ec5c15b6-e052-4812-87c4-00933888b260) in ClusterQueue vision; preemptor effective priority: 0 (base: 0, boost: 0); preemptee effective priority: 0 (base: 0, boost: 0)",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:54Z",
+    "name": "job-r-1-2a557.18ecd3a484b2900d",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1224",
+    "uid": "81cbc9da-b722-4e72-bada-ae45282b57f0"
+   },
+   "reason": "PreemptedWorkload",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "WaitingForPreemptedWorkloads",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:54.978220Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-r-1-2a557",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1218",
+    "uid": "5d0d5acc-bb0c-45f7-9c3d-aa246dd8395d"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor gpu, 4 more needed. Pending the preemption of 1 workload(s)",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:54Z",
+    "name": "job-r-1-2a557.18ecd3a48548c821",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1230",
+    "uid": "2e28846e-6f39-4272-a7c1-1c3e39772554"
+   },
+   "reason": "WaitingForPreemptedWorkloads",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "WaitingForPreemptedWorkloads",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:54.979024Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-r-1-2a557",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1227",
+    "uid": "5d0d5acc-bb0c-45f7-9c3d-aa246dd8395d"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor gpu, 4 more needed. Pending the preemption of 1 workload(s)",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:54Z",
+    "name": "job-r-1-2a557.18ecd3a4855509a0",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1297",
+    "uid": "dd0063d8-47a7-46f9-8888-b423d43425ea"
+   },
+   "reason": "WaitingForPreemptedWorkloads",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "series": {
+    "count": 2,
+    "lastObservedTime": "2026-11-30T12:50:54.980646Z"
+   },
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "QuotaReserved",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:56.023681Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-r-1-2a557",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1246",
+    "uid": "5d0d5acc-bb0c-45f7-9c3d-aa246dd8395d"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Quota reserved in ClusterQueue robotics, wait time since queued was 2s",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:56Z",
+    "name": "job-r-1-2a557.18ecd3a4c399434e",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1249",
+    "uid": "838d1ac2-8ca2-4089-a1d8-2f57d45c524b"
+   },
+   "reason": "QuotaReserved",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Admitted",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:56.023765Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-r-1-2a557",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1246",
+    "uid": "5d0d5acc-bb0c-45f7-9c3d-aa246dd8395d"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by ClusterQueue robotics, wait time since reservation was 0s",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:56Z",
+    "name": "job-r-1-2a557.18ecd3a4c39a9e78",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1248",
+    "uid": "39c7b46a-2d2b-47f7-b1ef-8a18807460cd"
+   },
+   "reason": "Admitted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "QuotaReserved",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:09.581997Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-s-1-085f2",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1000",
+    "uid": "dc9d1ade-3633-4ec3-bfe5-042d54db5209"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Quota reserved in ClusterQueue simulation, wait time since queued was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:09Z",
+    "name": "job-s-1-085f2.18ecd399f37566ee",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1002",
+    "uid": "16ea08e3-80ed-4844-a4c5-0852ece9d1ae"
+   },
+   "reason": "QuotaReserved",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Admitted",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:09.582024Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-s-1-085f2",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1000",
+    "uid": "dc9d1ade-3633-4ec3-bfe5-042d54db5209"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by ClusterQueue simulation, wait time since reservation was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:09Z",
+    "name": "job-s-1-085f2.18ecd399f375de3b",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1001",
+    "uid": "83f4c54d-60e6-4452-be19-ca2d5bbc144e"
+   },
+   "reason": "Admitted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "NoMatchingFlavor",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:49:10.723525Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-s-1-29e7a",
+    "namespace": "gpu-desk",
+    "resourceVersion": "815",
+    "uid": "7105a68b-db30-4a62-b1bb-9e72ee3a866b"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: resource memory unavailable in ClusterQueue",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:49:10Z",
+    "name": "job-s-1-29e7a.18ecd38c3f3862e6",
+    "namespace": "gpu-desk",
+    "resourceVersion": "824",
+    "uid": "c87fea6a-94d9-46d8-b376-524db62610bb"
+   },
+   "reason": "NoMatchingFlavor",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "NoMatchingFlavor",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:49:11.483248Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-s-1-29e7a",
+    "namespace": "gpu-desk",
+    "resourceVersion": "823",
+    "uid": "7105a68b-db30-4a62-b1bb-9e72ee3a866b"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: resource memory unavailable in ClusterQueue",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:49:11Z",
+    "name": "job-s-1-29e7a.18ecd38c6c80e487",
+    "namespace": "gpu-desk",
+    "resourceVersion": "830",
+    "uid": "ca59cbad-509e-4c05-bd50-c491074ec2e5"
+   },
+   "reason": "NoMatchingFlavor",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "NoMatchingFlavor",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:49:10.728264Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-1-14cc8",
+    "namespace": "gpu-desk",
+    "resourceVersion": "822",
+    "uid": "d4dae070-cb67-4cfa-be02-125d71ce9f26"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: resource memory unavailable in ClusterQueue",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:49:10Z",
+    "name": "job-v-1-14cc8.18ecd38c3f80b095",
+    "namespace": "gpu-desk",
+    "resourceVersion": "826",
+    "uid": "2bed5288-ab8a-463c-ad3f-ec72d8576a0d"
+   },
+   "reason": "NoMatchingFlavor",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "NoMatchingFlavor",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:49:11.483676Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-1-14cc8",
+    "namespace": "gpu-desk",
+    "resourceVersion": "825",
+    "uid": "d4dae070-cb67-4cfa-be02-125d71ce9f26"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: resource memory unavailable in ClusterQueue",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:49:11Z",
+    "name": "job-v-1-14cc8.18ecd38c6c875a54",
+    "namespace": "gpu-desk",
+    "resourceVersion": "831",
+    "uid": "a74f94a4-01b6-4975-821e-607f63cc352a"
+   },
+   "reason": "NoMatchingFlavor",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "QuotaReserved",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:09.696605Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-1-d4750",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1038",
+    "uid": "01c0da0a-53bb-4271-9b93-25a42533bf88"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Quota reserved in ClusterQueue vision, wait time since queued was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:09Z",
+    "name": "job-v-1-d4750.18ecd399fa4a3151",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1040",
+    "uid": "448a6891-df31-42e1-8faf-a5c3b7f1ce55"
+   },
+   "reason": "QuotaReserved",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Admitted",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:09.696644Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-1-d4750",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1038",
+    "uid": "01c0da0a-53bb-4271-9b93-25a42533bf88"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by ClusterQueue vision, wait time since reservation was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:09Z",
+    "name": "job-v-1-d4750.18ecd399fa4ac3cd",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1039",
+    "uid": "2945edda-38c5-4463-a5e1-79f8aea41545"
+   },
+   "reason": "Admitted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "WaitingForQuota",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:14.791189Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-2-bc7f1",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1080",
+    "uid": "ec5c15b6-e052-4812-87c4-00933888b260"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor gpu, 1 more needed",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:14Z",
+    "name": "job-v-2-bc7f1.18ecd39b29f36886",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1084",
+    "uid": "46fc0630-8b84-43e2-af9d-052ddbd55b82"
+   },
+   "reason": "WaitingForQuota",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "QuotaReserved",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:34.757785Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-2-bc7f1",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1153",
+    "uid": "ec5c15b6-e052-4812-87c4-00933888b260"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Quota reserved in ClusterQueue vision, wait time since queued was 21s; Flavors considered: main: gpu(Fit;borrow=1)",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:34Z",
+    "name": "job-v-2-bc7f1.18ecd39fd00d6e91",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1156",
+    "uid": "7b180317-3616-43d0-aa48-0a4bc081fd16"
+   },
+   "reason": "QuotaReserved",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Admitted",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:34.757806Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-2-bc7f1",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1153",
+    "uid": "ec5c15b6-e052-4812-87c4-00933888b260"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by ClusterQueue vision, wait time since reservation was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:34Z",
+    "name": "job-v-2-bc7f1.18ecd39fd00dc69e",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1157",
+    "uid": "b816f4a6-229c-434f-b381-36275cbc1850"
+   },
+   "reason": "Admitted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "EvictedDueToPreempted",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:54.968344Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-2-bc7f1",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1220",
+    "uid": "ec5c15b6-e052-4812-87c4-00933888b260"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Preempted to accommodate a workload (UID: 5d0d5acc-bb0c-45f7-9c3d-aa246dd8395d, JobUID: f4b70255-62b0-43aa-91e3-4edc09ad2ad5) due to reclamation within the cohort; preemptor path: /halvard/robotics; preemptee path: /halvard/vision",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:54Z",
+    "name": "job-v-2-bc7f1.18ecd3a484b21cd2",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1222",
+    "uid": "8ea1c9b6-0c52-4ebe-9b0b-d2630f753489"
+   },
+   "reason": "EvictedDueToPreempted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Preempted",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:54.968365Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-2-bc7f1",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1176",
+    "uid": "ec5c15b6-e052-4812-87c4-00933888b260"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Preempted to accommodate a workload (UID: 5d0d5acc-bb0c-45f7-9c3d-aa246dd8395d, JobUID: f4b70255-62b0-43aa-91e3-4edc09ad2ad5) due to reclamation within the cohort; preemptor path: /halvard/robotics; preemptee path: /halvard/vision; preemptor effective priority: 0 (base: 0, boost: 0); preemptee effective priority: 0 (base: 0, boost: 0)",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:54Z",
+    "name": "job-v-2-bc7f1.18ecd3a484b267da",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1223",
+    "uid": "780eb6ff-dd3f-4424-be69-cc905efb3629"
+   },
+   "reason": "Preempted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "WaitingForQuota",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:56.025849Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-2-bc7f1",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1245",
+    "uid": "ec5c15b6-e052-4812-87c4-00933888b260"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Workload no longer fits after processing another workload",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:56Z",
+    "name": "job-v-2-bc7f1.18ecd3a4c3ba589a",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1250",
+    "uid": "815f250a-19d2-4df0-aa75-376ea5b9efb4"
+   },
+   "reason": "WaitingForQuota",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "WaitingForQuota",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:56.047643Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-2-bc7f1",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1247",
+    "uid": "ec5c15b6-e052-4812-87c4-00933888b260"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor gpu, 4 more needed",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:56Z",
+    "name": "job-v-2-bc7f1.18ecd3a4c506e40c",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1260",
+    "uid": "b155ac1e-2d01-4ea4-8bdb-ed989983c330"
+   },
+   "reason": "WaitingForQuota",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "WaitingForQuota",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:50:57.003296Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-2-bc7f1",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1263",
+    "uid": "ec5c15b6-e052-4812-87c4-00933888b260"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor gpu, 4 more needed",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:50:57Z",
+    "name": "job-v-2-bc7f1.18ecd3a4fdfd013e",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1272",
+    "uid": "879185b1-6da2-4f06-a0ba-136e279e3db6"
+   },
+   "reason": "WaitingForQuota",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  },
+  {
+   "action": "QuotaReserved",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:51:29.879649Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-2-bc7f1",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1357",
+    "uid": "ec5c15b6-e052-4812-87c4-00933888b260"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Quota reserved in ClusterQueue vision, wait time since queued was 35s; Flavors considered: main: gpu(Fit;borrow=1)",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:51:29Z",
+    "name": "job-v-2-bc7f1.18ecd3aca592537c",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1358",
+    "uid": "a649c4e6-a463-4678-9b78-eef50b58e9cc"
+   },
+   "reason": "QuotaReserved",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "Admitted",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:51:29.879666Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-2-bc7f1",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1357",
+    "uid": "ec5c15b6-e052-4812-87c4-00933888b260"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "Admitted by ClusterQueue vision, wait time since reservation was 1s",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:51:29Z",
+    "name": "job-v-2-bc7f1.18ecd3aca592912b",
+    "namespace": "gpu-desk",
+    "resourceVersion": "1359",
+    "uid": "f3f027b7-efd4-4c32-9f4b-53dd527c37bd"
+   },
+   "reason": "Admitted",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Normal"
+  },
+  {
+   "action": "NoMatchingFlavor",
+   "apiVersion": "v1",
+   "eventTime": "2026-11-30T12:49:15.831008Z",
+   "firstTimestamp": null,
+   "involvedObject": {
+    "apiVersion": "kueue.x-k8s.io/v1beta2",
+    "kind": "Workload",
+    "name": "job-v-2-e7619",
+    "namespace": "gpu-desk",
+    "resourceVersion": "847",
+    "uid": "958a2acc-1cdc-4870-b039-cabc73a6421c"
+   },
+   "kind": "Event",
+   "lastTimestamp": null,
+   "message": "couldn't assign flavors to pod set main: resource memory unavailable in ClusterQueue",
+   "metadata": {
+    "creationTimestamp": "2026-11-30T12:49:15Z",
+    "name": "job-v-2-e7619.18ecd38d6fa6674a",
+    "namespace": "gpu-desk",
+    "resourceVersion": "851",
+    "uid": "c516751f-317f-48f4-9272-6dd2aab25583"
+   },
+   "reason": "NoMatchingFlavor",
+   "reportingComponent": "kueue-admission",
+   "reportingInstance": "kueue-admission-kueue-controller-manager-5d56c9cd5-49rf4",
+   "source": {},
+   "type": "Warning"
+  }
+ ],
+ "kind": "List",
+ "metadata": {
+  "resourceVersion": ""
+ }
+}

@@ -1,7 +1,8 @@
 /**
  * Simplified model of a Kueue cohort: every team owns a nominal GPU quota, may borrow idle quota from the
  * others up to a borrowing limit, and (when reclaim is on) takes its own quota back by evicting borrowers.
- * Pure functions, one tick = one hour. No DOM, no clock, no randomness: same input, same timeline.
+ * Pure functions, one tick = one step of time (an hour in the lessons, whatever the recording uses in a
+ * replay). No DOM, no clock, no randomness: same input, same timeline.
  */
 
 export const DEFAULT_POLICY = Object.freeze({ reclaim: true, borrowingLimit: 4 });
@@ -26,7 +27,7 @@ function validate({ gpus, teams, workloads, horizon }) {
 
 /** GPUs in use per team. */
 function usage(items) {
-  const used = {};
+  const used = Object.create(null);
   for (const w of items) if (w.status === "running") used[w.team] = (used[w.team] ?? 0) + w.gpus;
   return used;
 }
@@ -35,10 +36,11 @@ function usage(items) {
  * Borrowers that would have to go so that `need` GPUs become free. A team is a candidate only while it
  * sits above its nominal quota; lowest priority and latest admission go first. Empty list = not possible.
  */
-function pickVictims(items, nominal, claimant, need) {
+function pickVictims(items, nominal, claimant, need, mode = "any") {
   const used = usage(items);
   const candidates = items
     .filter((w) => w.status === "running" && w.team !== claimant.team)
+    .filter((w) => mode === "any" || w.priority < claimant.priority)
     .sort((a, b) => a.priority - b.priority || b.admittedAt - a.admittedAt || a.id.localeCompare(b.id));
   const victims = [];
   let freed = 0;
@@ -55,7 +57,7 @@ function pickVictims(items, nominal, claimant, need) {
 /** Which slots are borrowed right now: per team, whatever was admitted after the nominal quota filled up. */
 function borrowedSlots(items, nominal) {
   const out = new Set();
-  const perTeam = {};
+  const perTeam = Object.create(null);
   const running = items.filter((w) => w.status === "running").sort((a, b) => a.admittedAt - b.admittedAt || a.id.localeCompare(b.id));
   for (const w of running) {
     for (const s of w.slots) {
@@ -73,6 +75,9 @@ function borrowedSlots(items, nominal) {
 export function simulate({ gpus, teams, workloads, policy = DEFAULT_POLICY, horizon = 36 }) {
   validate({ gpus, teams, workloads, horizon });
   const nominal = Object.fromEntries(teams.map((t) => [t.id, t.nominal]));
+  // A team may carry its own rules (a recording does); the policy is the default for teams that do not.
+  const limitOf = Object.fromEntries(teams.map((t) => [t.id, t.borrowingLimit === null ? Infinity : t.borrowingLimit ?? policy.borrowingLimit]));
+  const reclaimOf = Object.fromEntries(teams.map((t) => [t.id, t.reclaim ?? (policy.reclaim ? "any" : "never")]));
   const items = workloads.map((w) => ({
     ...w, priority: w.priority ?? 0, status: "future", progress: 0, slots: [], queuedAt: w.arrival,
     admittedAt: null, finishedAt: null, waited: 0, evictions: 0, lostGpuHours: 0,
@@ -82,14 +87,18 @@ export function simulate({ gpus, teams, workloads, policy = DEFAULT_POLICY, hori
   const snapshots = [];
   let idleWhilePending = 0;
 
-  const free = () => slots.filter((s) => s === null).length;
-  const release = (w) => { for (const s of w.slots) slots[s] = null; w.slots = []; };
+  // Kept in step with the slots so a tick does not recount every job for every waiting ticket.
+  let freeNow = gpus;
+  const inUse = Object.create(null);
+  const free = () => freeNow;
+  const release = (w) => { for (const s of w.slots) slots[s] = null; freeNow += w.slots.length; inUse[w.team] -= w.slots.length; w.slots = []; };
   const closeRun = (w, t, evicted) => {
     const run = runs.findLast((r) => r.workload === w.id && r.to === null);
     if (run) { run.to = t; run.evicted = evicted; }
   };
   const admit = (w, t, events, how) => {
     for (let s = 0; s < gpus && w.slots.length < w.gpus; s++) if (slots[s] === null) { slots[s] = w.id; w.slots.push(s); }
+    freeNow -= w.slots.length; inUse[w.team] = (inUse[w.team] ?? 0) + w.slots.length;
     w.status = "running"; w.admittedAt = t;
     runs.push({ workload: w.id, team: w.team, slots: [...w.slots], from: t, to: null, evicted: false });
     events.push({ type: "admitted", workload: w.id, team: w.team, gpus: w.gpus, how });
@@ -117,19 +126,19 @@ export function simulate({ gpus, teams, workloads, policy = DEFAULT_POLICY, hori
     }
     // Pass 1: requests that fit inside the team's own quota. These may take GPUs back from borrowers.
     for (const w of items.filter((x) => x.status === "pending").sort(byQueueOrder)) {
-      const used = usage(items)[w.team] ?? 0;
+      const used = inUse[w.team] ?? 0;
       if (used + w.gpus > nominal[w.team]) continue;
       if (free() >= w.gpus) { admit(w, t, events, "own quota"); continue; }
-      if (!policy.reclaim) continue;
-      const victims = pickVictims(items, nominal, w, w.gpus - free());
+      if (reclaimOf[w.team] === "never") continue;
+      const victims = pickVictims(items, nominal, w, w.gpus - free(), reclaimOf[w.team]);
       if (victims.length === 0) continue;
       for (const v of victims) evict(v, t, events, w.id);
       admit(w, t, events, "own quota, reclaimed");
     }
     // Pass 2: requests that need idle quota of other teams.
     for (const w of items.filter((x) => x.status === "pending").sort(byQueueOrder)) {
-      const used = usage(items)[w.team] ?? 0;
-      const ceiling = nominal[w.team] + policy.borrowingLimit;
+      const used = inUse[w.team] ?? 0;
+      const ceiling = nominal[w.team] + limitOf[w.team];
       if (used + w.gpus > ceiling) { w.blockedBy = `asks ${w.gpus}, uses ${used}, ceiling ${ceiling}`; continue; }
       if (free() < w.gpus) { w.blockedBy = `needs ${w.gpus}, ${free()} idle`; continue; }
       admit(w, t, events, used + w.gpus > nominal[w.team] ? "borrowing" : "own quota");
@@ -146,6 +155,10 @@ export function simulate({ gpus, teams, workloads, policy = DEFAULT_POLICY, hori
       if (w.status === "pending") w.waited += 1;
       if (w.status === "running") w.progress += 1;
     }
+  }
+  // A job whose last tick of work is the last tick of the window is done, not cut off.
+  for (const w of items) {
+    if (w.status === "running" && w.progress >= w.hours) { closeRun(w, horizon, false); w.status = "done"; w.finishedAt = horizon; }
   }
   for (const r of runs) if (r.to === null) r.to = horizon;
 

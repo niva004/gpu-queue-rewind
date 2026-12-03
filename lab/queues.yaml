@@ -1,0 +1,85 @@
+# Four teams of the fictional client Halvard Motors, four GPUs of quota each, one cohort.
+# Same numbers as scenario 01 of the page, so the recording can be compared with the lesson.
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ResourceFlavor
+metadata: { name: gpu }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: gpu-desk }
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata: { name: vision }
+spec:
+  cohortName: halvard
+  namespaceSelector: {}
+  preemption: { reclaimWithinCohort: Any }
+  resourceGroups:
+    - coveredResources: ["nvidia.com/gpu"]
+      flavors:
+        - name: gpu
+          resources:
+            - { name: "nvidia.com/gpu", nominalQuota: 4, borrowingLimit: 4 }
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata: { name: vision, namespace: gpu-desk }
+spec: { clusterQueue: vision }
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata: { name: simulation }
+spec:
+  cohortName: halvard
+  namespaceSelector: {}
+  preemption: { reclaimWithinCohort: Any }
+  resourceGroups:
+    - coveredResources: ["nvidia.com/gpu"]
+      flavors:
+        - name: gpu
+          resources:
+            - { name: "nvidia.com/gpu", nominalQuota: 4, borrowingLimit: 4 }
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata: { name: simulation, namespace: gpu-desk }
+spec: { clusterQueue: simulation }
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata: { name: speech }
+spec:
+  cohortName: halvard
+  namespaceSelector: {}
+  preemption: { reclaimWithinCohort: Any }
+  resourceGroups:
+    - coveredResources: ["nvidia.com/gpu"]
+      flavors:
+        - name: gpu
+          resources:
+            - { name: "nvidia.com/gpu", nominalQuota: 4, borrowingLimit: 4 }
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata: { name: speech, namespace: gpu-desk }
+spec: { clusterQueue: speech }
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata: { name: robotics }
+spec:
+  cohortName: halvard
+  namespaceSelector: {}
+  preemption: { reclaimWithinCohort: Any }
+  resourceGroups:
+    - coveredResources: ["nvidia.com/gpu"]
+      flavors:
+        - name: gpu
+          resources:
+            - { name: "nvidia.com/gpu", nominalQuota: 4, borrowingLimit: 4 }
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata: { name: robotics, namespace: gpu-desk }
+spec: { clusterQueue: robotics }

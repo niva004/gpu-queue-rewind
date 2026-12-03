@@ -5,11 +5,22 @@
 export const CLUSTER = Object.freeze({ gpus: 16, horizon: 36, startHour: 8 });
 
 export const TEAMS = Object.freeze([
-  { id: "vision", name: "Vision", nominal: 4 },
-  { id: "simulation", name: "Simulation", nominal: 4 },
-  { id: "speech", name: "Speech", nominal: 4 },
-  { id: "robotics", name: "Robotics", nominal: 4 },
+  { id: "vision", name: "Vision", nominal: 4, color: "#2a62c9" },
+  { id: "simulation", name: "Simulation", nominal: 4, color: "#0b7f75" },
+  { id: "speech", name: "Speech", nominal: 4, color: "#7347b8" },
+  { id: "robotics", name: "Robotics", nominal: 4, color: "#b0336b" },
 ]);
+
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+/** What the view needs to know about the cluster of the lessons: one tick is one hour, the day starts Monday 08:00. */
+export const LEARN = Object.freeze({
+  mode: "learn", gpus: CLUSTER.gpus, horizon: CLUSTER.horizon, tickSeconds: 3600, teams: TEAMS,
+  clock: (t) => {
+    const h = CLUSTER.startHour + t;
+    return `${DAYS[Math.floor(h / 24) % 7]} ${String(h % 24).padStart(2, "0")}:00`;
+  },
+});
 
 const BACKGROUND = [
   { id: "S-1", team: "simulation", gpus: 4, hours: 24, arrival: 0 },
